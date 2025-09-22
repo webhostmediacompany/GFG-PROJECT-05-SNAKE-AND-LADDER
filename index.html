@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snakes & Ladders – Fixed Token Positioning</title>
+  <!-- Link to external CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <canvas id="confetti"></canvas>
+
+
+  <div class="container">
+    <section class="board-wrap">
+      <div id="board"> 
+        <div class="grid" id="grid" ></div>
+        <div id="tokens-layer"></div>
+      </div>
+
+      <div class="hud">
+        <div class="left dice-bar">
+
+          <div class="player start">
+            <!-- player list -->
+            <ul id="playersList"></ul>
+          </div>
+
+          <div class="dice-wrapper">
+            <div id="dice" aria-live="polite" title="Dice"></div>
+            <div class="roll-ring" style="display:none"></div>
+          </div>
+          <span id="result" class="pill">Roll</span>
+          <button id="rollBtn" class="btn primary">Roll Dice</button>
+
+          <button id="muteBtn" class="btn ghost" title="Mute / Unmute">🔊</button>
+        </div>
+        <div class="right">
+          <span class="pill">Turn: <strong id="turn">–</strong></span>
+          <label class="pill">Players
+            <select id="playerCount">
+              <!-- <option value="1" selected>1</option> -->
+              <option value="2" selected>2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+          </label>
+          <button id="newGame" class="btn"
+            onclick="alert('Restart your game from 1st to 100 to reach destination, best of luck')" ;>New Game</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="logo-container">
+        <img
+          src="https://cdn1.epicgames.com/spt-assets/b065c7dfb18c4f02bd15199f601446d1/snakes-and-ladders-championship-logo-odklh.png?resize=1&w=480&h=270&quality=medium"
+          alt="Snakes and Ladders" class="logo-img" />
+      </div>
+
+      <div class="log">
+        <h3 style="text-align: center;"><u>Game Log</u></h3>
+        <div id="logBox" aria-live="polite"></div>
+      </div>
+
+
+      <div>
+        <ul style="text-align: justify;padding: 20px;">
+          <h3><u>Rules of this game</u> :-</h3>
+          <marquee behavior="left" direction="left" style="color:rgb(49, 235, 49);">
+            Tip: Tokens move in a zig-zag (serpentine) pattern across the board. Ladders lift you up, snakes pull you
+            down. First to 100 wins! ✨
+          </marquee>
+          <li>All players start from square 1 and race to reach square 100. The first player to arrive exactly at 100 is
+            declared the winner.</li>
+          <li>Landing on the base of a ladder moves the token up to the top instantly.</li>
+          <li>Landing on the head of a snake sends the token down to its tail.</li>
+          <li>A token cannot move past 100. The player must roll the exact number required to win.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Link to external JavaScript -->
+  <script src="script.js"></script>
+</body>
+
+</html>
